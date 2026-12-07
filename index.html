@@ -612,6 +612,29 @@
     .action-btn .ico { font-size: 24px; line-height: 1.1; }
     .action-btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
 
+    /* 운동하기: 7번째 버튼이 마지막 줄을 혼자 차지하지 않도록 한 줄 전체를 쓴다 */
+    .action-btn.exercise {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 6px;
+      font-size: 15px;
+      background: #EAF4E1;
+      border-color: rgba(74, 130, 62, 0.22);
+      color: #3C6B2C;
+    }
+
+    .action-btn.exercise .ico { font-size: 22px; }
+
+    @media (prefers-color-scheme: dark) {
+      .action-btn.exercise {
+        background: #26301F;
+        border-color: rgba(160, 200, 130, 0.24);
+        color: #C7E5AC;
+      }
+    }
+
     /* medal card */
     .medal-head {
       display: flex;
@@ -1603,6 +1626,7 @@
             <button class="action-btn" data-act="wash"><span class="ico">🛁</span><span>씻기기</span></button>
             <button class="action-btn" data-act="sleep"><span class="ico" id="sleepIco">🌙</span><span id="sleepTxt">재우기</span></button>
             <button class="action-btn" data-act="play"><span class="ico">🎮</span><span>놀아주기</span></button>
+            <button class="action-btn exercise" data-act="exercise"><span class="ico">🏃</span><span>운동하기</span></button>
           </div>
           <div class="sub-row">
             <span id="careTip">화면을 톡 눌러도 쓰다듬어 줄 수 있어요!</span>
@@ -1790,7 +1814,7 @@
     }
 
     var DAY_MS = 86400000;
-    var HOUR_SEC = 3600;
+    var MISSION_SEC = 600;   /* 접속 시간 10분마다 돌발 미션 */
     var PRAYER_START = 7 * 3600 + 50 * 60;   /* 07:50:00 */
     var PRAYER_END = 7 * 3600 + 53 * 60;     /* 07:53:00 */
     var PRAYER_DURATION = 180;
@@ -1932,6 +1956,7 @@
         activeSeconds: 0,
         missionsSeen: 0,
         missionAutoAt: -1,
+        missionGapSec: MISSION_SEC,
         medals: 0,
         rewardTicket: false,
         alive: true,
@@ -1949,12 +1974,21 @@
 
     function normalize(pid, raw) {
       var base = freshState(pid);
+      var prevGap = (raw && typeof raw.missionGapSec === "number" && raw.missionGapSec > 0) ? raw.missionGapSec : 3600;
       var s = Object.assign(base, raw);
       s.v = 2;
       if (!Array.isArray(s.prayers)) s.prayers = [];
       if (typeof s.activeSeconds !== "number" || !isFinite(s.activeSeconds)) s.activeSeconds = 0;
       if (typeof s.missionsSeen !== "number") s.missionsSeen = 0;
       if (typeof s.missionAutoAt !== "number") s.missionAutoAt = -1;
+      /* 돌발 미션 간격이 바뀌면(1시간 → 10분) 지난 접속 시간을 새 간격으로 다시 세어
+         미션이 한꺼번에 몰려 나오지 않게 한다 */
+      if (prevGap !== MISSION_SEC) {
+        var idxNow = Math.floor(s.activeSeconds / MISSION_SEC);
+        s.missionsSeen = Math.max(s.missionsSeen, idxNow);
+        s.missionAutoAt = idxNow;
+      }
+      s.missionGapSec = MISSION_SEC;
       if (typeof s.medals !== "number") s.medals = 0;
       if (!s.gameBest || typeof s.gameBest !== "object" || Array.isArray(s.gameBest)) {
         s.gameBest = { catch: 0, rps: 0, fall: 0, memory: 0 };
@@ -2756,9 +2790,9 @@
       var s = states[current];
       if (!s) return;
       $("activeTime").textContent = "함께한 시간 " + formatDuration(s.activeSeconds);
-      var idx = Math.floor(s.activeSeconds / HOUR_SEC);
-      var remain = HOUR_SEC - (s.activeSeconds % HOUR_SEC);
-      if (idx < s.missionsSeen) remain = HOUR_SEC;
+      var idx = Math.floor(s.activeSeconds / MISSION_SEC);
+      var remain = MISSION_SEC - (s.activeSeconds % MISSION_SEC);
+      if (idx < s.missionsSeen) remain = MISSION_SEC;
       $("missionEta").textContent = (idx > s.missionsSeen)
         ? "돌발 미션 대기 중!"
         : "다음 미션까지 " + formatClock(remain);
@@ -2775,7 +2809,7 @@
       }
       row.innerHTML = html;
 
-      var pending = Math.floor(s.activeSeconds / HOUR_SEC) - s.missionsSeen;
+      var pending = Math.floor(s.activeSeconds / MISSION_SEC) - s.missionsSeen;
       var btn = $("missionBtn");
       if (s.medals >= MEDAL_MAX && s.rewardTicket) {
         btn.disabled = true;
@@ -2785,7 +2819,7 @@
         btn.textContent = "🎯 돌발 미션 도전 (" + pending + ")";
       } else {
         btn.disabled = true;
-        btn.textContent = "🎯 다음 미션까지 " + formatClock(HOUR_SEC - (s.activeSeconds % HOUR_SEC));
+        btn.textContent = "🎯 다음 미션까지 " + formatClock(MISSION_SEC - (s.activeSeconds % MISSION_SEC));
       }
       $("ticketBadge").classList.toggle("show", !!s.rewardTicket);
     }
@@ -2835,6 +2869,36 @@
           return;
         }
         openGameMenu();
+        return;
+      }
+
+      if (act === "exercise") {
+        if (s.sleeping) {
+          renderPlay("normal", "자는 중이에요! 먼저 깨워 주세요 ☀️");
+          playTone(300, 0.08);
+          return;
+        }
+        if (s.energy < 15) {
+          renderPlay("normal", "너무 졸려서 못 뛰겠어요~ 먼저 재워 주세요 💤");
+          playTone(300, 0.08);
+          return;
+        }
+        var shapeBeforeEx = shapeOf(s).key;
+        s.bodyPoints = clamp(s.bodyPoints - 8, 0, 100);
+        s.energy = clamp(s.energy - 8);
+        s.hunger = clamp(s.hunger - 5);
+        s.happy = clamp(s.happy + 8);
+        var lEx = addExp(s, 14);
+        playTone(660, 0.09);
+        spawnFx("💦", 4);
+        var shapeMsgEx = shapeChangeMsg(shapeBeforeEx, s);
+        var exMsg;
+        if (lEx) exMsg = "운동하고 레벨 업!" + " " + callName(s) + ", 멋져요!";
+        else if (shapeMsgEx) exMsg = "영차영차! " + shapeMsgEx;
+        else exMsg = "영차영차! 운동하니까 상쾌해!";
+        triggerHappy(exMsg, "🏃");
+        s.activeSeconds += 2;
+        save(current);
         return;
       }
 
@@ -2974,9 +3038,9 @@
     function openMission() {
       var s = states[current];
       if (!s || !s.alive) return;
-      var idx = Math.floor(s.activeSeconds / HOUR_SEC);
+      var idx = Math.floor(s.activeSeconds / MISSION_SEC);
       if (idx <= s.missionsSeen) {
-        toast("다음 미션은 1시간 뒤에 열려요!");
+        toast("다음 미션은 10분 뒤에 열려요!");
         return;
       }
       mission = makeQuestion(current);
@@ -3032,7 +3096,7 @@
 
       s.medals = Math.min(MEDAL_MAX, s.medals + 1);
       s.missionsSeen = s.missionsSeen + 1;
-      s.missionAutoAt = Math.max(s.missionAutoAt, Math.floor(s.activeSeconds / HOUR_SEC));
+      s.missionAutoAt = Math.max(s.missionAutoAt, Math.floor(s.activeSeconds / MISSION_SEC));
 
       var mh = "";
       for (var i = 0; i < MEDAL_MAX; i++) {
@@ -4269,7 +4333,7 @@
         save(current);
       }
 
-      var idx = Math.floor(s.activeSeconds / HOUR_SEC);
+      var idx = Math.floor(s.activeSeconds / MISSION_SEC);
       var busy = $("gameOverlay").classList.contains("show") ||
                  $("missionModal").classList.contains("open") ||
                  $("gameMenu").classList.contains("open") ||
