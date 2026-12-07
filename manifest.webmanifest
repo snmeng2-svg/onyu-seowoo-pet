@@ -1,0 +1,26 @@
+{
+  "name": "코끼리 & 서우상어 키우기",
+  "short_name": "동물키우기",
+  "description": "온유의 코끼리와 서우의 서우상어를 키우는 육성 RPG.",
+  "lang": "ko",
+  "start_url": "/onyu-seowoo-pet/",
+  "scope": "/onyu-seowoo-pet/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8EE",
+  "theme_color": "#FFE8CC",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
