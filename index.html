@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>온유·서우 육성 RPG</title>
   <meta name="description" content="온유의 코끼리와 서우의 서우상어를 키우는 육성 RPG. 돌보기, 미니게임, 돌발 미션, 3일 치성까지." />
-  <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#FFF8EE" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#17181c" media="(prefers-color-scheme: dark)" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -18,18 +18,18 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%98%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #f6f3ee;
-      --card: #ffffff;
-      --text: #2a2826;
-      --muted: #7a746e;
-      --border: rgba(42, 40, 38, 0.09);
-      --shadow: 0 12px 30px rgba(42, 40, 38, 0.08);
-      --accent: #6c8cff;
-      --accent-soft: #eef2ff;
-      --shell-bg: #dbe6ff;
-      --shell-border: #b6c8ff;
-      --screen-bg: #eef6eb;
-      --screen-border: #8da68a;
+      --bg: #FFF8EE;
+      --card: #FFFDF8;
+      --text: #3B2E24;
+      --muted: #8A7767;
+      --border: rgba(122, 84, 50, 0.13);
+      --shadow: 0 12px 30px rgba(163, 112, 62, 0.13);
+      --accent: #C96E2C;
+      --accent-soft: #FFF0DC;
+      --shell-bg: #FFE8CC;
+      --shell-border: #FFD8B0;
+      --screen-bg: #FFF3E2;
+      --screen-border: #E0B184;
       --good: #34c759;
       --warn: #ff9f0a;
       --low: #ff453a;
@@ -37,30 +37,30 @@
     }
 
     [data-pet="seowoo"] {
-      --accent: #1ea896;
-      --accent-soft: #e6f7f5;
-      --shell-bg: #cfeee9;
-      --shell-border: #9ad8cf;
+      --accent: #B85C4A;
+      --accent-soft: #FFEBE1;
+      --shell-bg: #FFE3D2;
+      --shell-border: #FFC9A8;
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #17181c;
-        --card: #22242a;
-        --text: #f3f1ed;
-        --muted: #a29d96;
-        --border: rgba(255, 255, 255, 0.1);
-        --shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
-        --shell-bg: #27314a;
-        --shell-border: #3d4d73;
-        --screen-bg: #d9e6d4;
-        --screen-border: #687d65;
-        --accent-soft: #2a3047;
+        --bg: #1B1713;
+        --card: #262019;
+        --text: #F5EDE3;
+        --muted: #B3A392;
+        --border: rgba(255, 236, 214, 0.11);
+        --shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+        --shell-bg: #3A2C20;
+        --shell-border: #59422F;
+        --screen-bg: #F0E2CC;
+        --screen-border: #8A7358;
+        --accent-soft: #3A2A1D;
       }
       [data-pet="seowoo"] {
-        --shell-bg: #1f3b38;
-        --shell-border: #325e59;
-        --accent-soft: #20302e;
+        --shell-bg: #38241D;
+        --shell-border: #573830;
+        --accent-soft: #38211B;
       }
     }
 
@@ -304,7 +304,7 @@
       background: var(--accent);
       color: #fff;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(108, 140, 255, 0.32);
+      box-shadow: 0 8px 20px rgba(201, 110, 44, 0.30);
     }
 
     .btn-primary:disabled { opacity: 0.45; box-shadow: none; }
@@ -532,7 +532,7 @@
     .shape-row {
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px dashed rgba(120, 130, 160, 0.28);
+      border-top: 1px dashed rgba(186, 138, 92, 0.30);
       display: flex;
       flex-direction: column;
       gap: 7px;
@@ -543,8 +543,8 @@
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      background: #eef2ff;
-      color: #3f5aa8;
+      background: #FFF0DC;
+      color: #9A5B22;
       white-space: nowrap;
     }
     .shape-chip[data-shape="chubby"] { background: #ffe9f0; color: #b5325f; }
@@ -554,13 +554,13 @@
       position: relative;
       height: 10px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #d8f3e5 0%, #e9eefc 46%, #ffe0ea 100%);
+      background: linear-gradient(90deg, #D8F3E5 0%, #FFF0DC 46%, #FFE0EA 100%);
       overflow: hidden;
     }
     .shape-fill {
       height: 100%;
       border-radius: 999px;
-      background: #7d97d8;
+      background: #E0A063;
       opacity: 0.85;
       transition: width 0.35s ease;
     }
@@ -978,8 +978,8 @@
 
     /* ---------- game overlay ---------- */
     .game-overlay {
-      background: #eef4ff;
-      color: #20242e;
+      background: #FFF5E9;
+      color: #3B2E24;
       padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 18px);
       z-index: 60;
     }
@@ -1024,7 +1024,7 @@
       flex: 1;
       min-height: 300px;
       border-radius: 22px;
-      background: rgba(120, 150, 220, 0.12);
+      background: rgba(226, 150, 80, 0.13);
       overflow: hidden;
     }
 
@@ -1078,7 +1078,7 @@
 
     .g-hint { font-size: 13px; text-align: center; opacity: 0.7; margin: 10px 0 0; line-height: 1.4; }
     .g-tip { font-size: 12px; text-align: center; color: var(--muted); margin: 0; line-height: 1.4; }
-    .g-keep { font-size: 12.5px; color: var(--muted); background: rgba(120, 150, 220, 0.14); border-radius: 12px; padding: 8px 10px; line-height: 1.45; }
+    .g-keep { font-size: 12.5px; color: var(--muted); background: rgba(226, 150, 80, 0.14); border-radius: 12px; padding: 8px 10px; line-height: 1.45; }
     .g-bonus { font-size: 12px; color: var(--muted); }
     .g-result.stage-clear { gap: 10px; }
     .g-result.stage-clear .big { animation: pop 0.55s ease; }
@@ -1110,7 +1110,7 @@
     .rps-wrap {
       flex: 1;
       border-radius: 22px;
-      background: rgba(120, 150, 220, 0.12);
+      background: rgba(226, 150, 80, 0.13);
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -1167,8 +1167,8 @@
       width: 74px;
       height: 74px;
       border-radius: 22px;
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      background: #fff;
+      border: 1px solid rgba(122, 84, 50, 0.14);
+      background: #FFFDF8;
       font-size: 34px;
       cursor: pointer;
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
@@ -1197,7 +1197,7 @@
       flex: 1;
       min-height: 300px;
       border-radius: 22px;
-      background: rgba(120, 150, 220, 0.12);
+      background: rgba(226, 150, 80, 0.13);
       overflow: hidden;
     }
 
@@ -1223,9 +1223,9 @@
     .fall-btn {
       flex: 1;
       border-radius: 18px;
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      background: #fff;
-      color: #20242e;
+      border: 1px solid rgba(122, 84, 50, 0.14);
+      background: #FFFDF8;
+      color: #3B2E24;
       font-size: 24px;
       padding: 14px;
       cursor: pointer;
@@ -1249,7 +1249,7 @@
 
     .mem-grid {
       border-radius: 22px;
-      background: rgba(120, 150, 220, 0.12);
+      background: rgba(226, 150, 80, 0.13);
       padding: 12px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1271,7 +1271,7 @@
       padding: 0;
       border-radius: 16px;
       border: none;
-      background: linear-gradient(160deg, #9fb6ff, #6c8cff);
+      background: linear-gradient(160deg, #F0B070, #D07A36);
       color: #fff;
       font-size: 30px;
       line-height: 1;
@@ -1281,8 +1281,8 @@
       transition: transform 0.18s ease, background 0.18s ease;
     }
 
-    [data-pet="seowoo"] .mem-card { background: linear-gradient(160deg, #7fd8cd, #1ea896); }
-    .mem-card.flipped { background: #fff; color: #20242e; box-shadow: inset 0 0 0 2px rgba(108, 140, 255, 0.35); }
+    [data-pet="seowoo"] .mem-card { background: linear-gradient(160deg, #E89A72, #C2643F); }
+    .mem-card.flipped { background: #FFFDF8; color: #3B2E24; box-shadow: inset 0 0 0 2px rgba(201, 110, 44, 0.38); }
     .mem-card.matched { opacity: 0.55; background: #dff5e1; color: #1f7a35; box-shadow: none; }
     .mem-card:active { transform: scale(0.96); }
 
@@ -2393,7 +2393,7 @@
       if (S.key === "chubby") {
         bulge = '<ellipse cx="80" cy="' + n1(G.bodyY + G.bodyRy * 0.48) + '" rx="' + n1(bodyRx * 0.84) + '" ry="' + n1(G.bodyRy * 0.62) + '" fill="' + skin + '" stroke="' + line + '" stroke-width="3"/>';
       }
-      var belly = '<ellipse cx="80" cy="' + n1(G.bodyY + G.bodyRy * 0.3) + '" rx="' + n1(bodyRx * S.bw) + '" ry="' + n1(G.bodyRy * S.bh) + '" fill="#d7e5ff" opacity="0.95"/>';
+      var belly = '<ellipse cx="80" cy="' + n1(G.bodyY + G.bodyRy * 0.3) + '" rx="' + n1(bodyRx * S.bw) + '" ry="' + n1(G.bodyRy * S.bh) + '" fill="#FFE6C8" opacity="0.95"/>';
 
       var head = '<ellipse cx="80" cy="' + headY + '" rx="' + headRx + '" ry="' + headRy + '" fill="' + skin + '" stroke="' + line + '" stroke-width="3"/>';
 
@@ -2421,8 +2421,8 @@
         var ty0 = n1(headY + headRy * 0.58);
         var t1 = 'M' + n1(80 - headRx * 0.42) + ' ' + ty0 + ' q-9 ' + n1(G.tusk * 0.5) + ' -14 ' + G.tusk;
         var t2 = 'M' + n1(80 + headRx * 0.42) + ' ' + ty0 + ' q9 ' + n1(G.tusk * 0.5) + ' 14 ' + G.tusk;
-        tusks = '<path d="' + t1 + '" fill="none" stroke="#dbe6fb" stroke-width="6.5" stroke-linecap="round"/>' +
-                '<path d="' + t2 + '" fill="none" stroke="#dbe6fb" stroke-width="6.5" stroke-linecap="round"/>' +
+        tusks = '<path d="' + t1 + '" fill="none" stroke="#FFF4E2" stroke-width="6.5" stroke-linecap="round"/>' +
+                '<path d="' + t2 + '" fill="none" stroke="#FFF4E2" stroke-width="6.5" stroke-linecap="round"/>' +
                 '<path d="' + t1 + '" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>' +
                 '<path d="' + t2 + '" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>';
       }
