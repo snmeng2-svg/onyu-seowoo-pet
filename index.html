@@ -2897,14 +2897,12 @@
         else if (shapeMsgEx) exMsg = "영차영차! " + shapeMsgEx;
         else exMsg = "영차영차! 운동하니까 상쾌해!";
         triggerHappy(exMsg, "🏃");
-        s.activeSeconds += 2;
         save(current);
         return;
       }
 
       if (act === "sleep") {
         s.sleeping = !s.sleeping;
-        s.activeSeconds += 2;
         if (s.sleeping) {
           playTone(392, 0.12);
           spawnFx("🌙", 3);
@@ -2960,7 +2958,6 @@
         triggerHappy(l4 ? "반짝반짝 레벨 업!" : "뽀득뽀득, 깨끗해졌어!", "🫧");
       }
 
-      s.activeSeconds += 2;
       save(current);
     }
 
@@ -3615,7 +3612,6 @@
       s.happy = clamp(s.happy + happyGain);
       s.energy = clamp(s.energy - 4);
       addExp(s, expGain);
-      s.activeSeconds += 3;
       save(current);
 
       $("gameHud").textContent = "";
