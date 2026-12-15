@@ -1723,7 +1723,7 @@
       <div class="reward-hero">
         <div class="ticket">🌅</div>
         <h3>✨ 환생 성공! ✨</h3>
-        <p id="reviveText">정성이 하늘에 닿았어요.</p>
+        <p id="reviveText">정성이 하늘에 닿아 이제 영원히 함께해요!</p>
       </div>
       <div class="modal-actions">
         <button class="m-btn ok" id="reviveOk">다시 만나서 반가워!</button>
@@ -2295,7 +2295,7 @@
 
     function checkDeath(pid) {
       var s = states[pid];
-      if (!s || !s.created || !s.alive) return false;
+      if (!s || !s.created || !s.alive || s.reviveUsed) return false;
       var last = s.lastSeen || s.lastTick || 0;
       if (!last) return false;
       if (Date.now() - last < DAY_MS) return false;
@@ -3151,7 +3151,7 @@
       if (!s.reviveUsed && !s.reviveAccepted && !s.reviveDeclined) {
         title.textContent = s.name + iGa(s.name) + " 하늘로 갔어요...";
         question.textContent = "딱 한 번 환생 기회가 있어요.\n치성을 드려 다시 살려낼까요?";
-        note.textContent = "환생은 단 한 번뿐이에요. 매일 아침 7시 50분에 3일 동안 기도해야 해요.";
+        note.textContent = "매일 아침 7시 50분에 3일 동안 기도해 살려내면, 그 뒤로는 영원히 함께해요!";
 
         var b1 = document.createElement("button");
         b1.className = "dead-btn main";
@@ -3431,7 +3431,7 @@
 
     function openReviveCeremony(s) {
       $("reviveText").innerHTML = callName(s) + "의 정성이 하늘에 닿았어요.<br />" +
-        s.name + iGa(s.name) + " 다시 살아났어요!<br />환생은 이제 두 번 다시 없어요. 잘 키워 주세요!";
+        s.name + iGa(s.name) + " 다시 살아났어요!<br />이제는 영원히 함께해요!";
       $("reviveModal").classList.add("open");
     }
 
