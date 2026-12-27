@@ -2478,7 +2478,7 @@
         '</g></svg>';
     }
 
-    /* 아기(1) / 어린이(2) / 어른(3) 상어 몸 설계도 — 몸집·등지느러미·이빨·선글라스가 달라진다 */
+    /* 아기(1) / 어린이(2) / 어른(3) 상어 몸 설계도 — 몸집·등지느러미·이빨이 달라진다 */
     var SHARK_ART = {
       1: { scale: 0.82, bodyRx: 38, bodyRy: 38, bodyY: 92, dorsal: 33, fin: 12, eyeR: 5.6, teeth: "gummy", top: "none" },
       2: { scale: 0.95, bodyRx: 42, bodyRy: 43, bodyY: 90, dorsal: 26, fin: 16, eyeR: 5.0, teeth: "small", top: "spike" },
@@ -2542,15 +2542,7 @@
                 '<rect x="' + n1(80 + 5) + '" y="' + n1(mouthY + 2) + '" width="8" height="7" rx="3" fill="#ffffff"/>';
       }
 
-      var eyes;
-      if (stageInfo(pet.level).rank === 3 && !closed) {
-        var gw = n1(bodyRx * 0.3), gh = n1(bodyRx * 0.17);
-        eyes = '<rect x="' + n1(80 - eyeX - gw / 2) + '" y="' + n1(eyeY - gh / 2) + '" width="' + gw + '" height="' + gh + '" rx="4" fill="#222"/>' +
-               '<rect x="' + n1(80 + eyeX - gw / 2) + '" y="' + n1(eyeY - gh / 2) + '" width="' + gw + '" height="' + gh + '" rx="4" fill="#222"/>' +
-               '<line x1="' + n1(80 - eyeX + gw / 2) + '" y1="' + eyeY + '" x2="' + n1(80 + eyeX - gw / 2) + '" y2="' + eyeY + '" stroke="#222" stroke-width="3"/>';
-      } else {
-        eyes = eyePair(n1(80 - eyeX), n1(80 + eyeX), eyeY, G.eyeR, closed, happy, "#1e2d33");
-      }
+      var eyes = eyePair(n1(80 - eyeX), n1(80 + eyeX), eyeY, G.eyeR, closed, happy, "#1e2d33");
 
       var top = "";
       if (G.top === "spike") {
